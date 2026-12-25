@@ -88,17 +88,26 @@ export const TopNav: React.FC<TopNavProps> = ({
     setMobileOpen(false);
   };
 
+  React.useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   return (
     <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#08070F]/92 backdrop-blur-xl border-b border-purple-200/70 dark:border-purple-500/15 transition-colors">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4 lg:gap-6">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-[60px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         {/* Zone 1: Brand Emblem + Wordmark */}
         <button
           type="button"
           onClick={() => handleNavClick('discover')}
-          className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7] rounded-lg"
+          className="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7] rounded-lg"
         >
-          <AnimexCrest className="w-8 h-8 shrink-0" />
-          <span className="text-[22px] font-display font-extrabold tracking-tight text-zinc-900 dark:text-white">
+          <AnimexCrest className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+          <span className="text-[18px] sm:text-[22px] font-display font-extrabold tracking-tight text-zinc-900 dark:text-white">
             ANIME<span className="text-[#8B5CF6] dark:text-[#A855F7]">X</span>
           </span>
         </button>
@@ -129,11 +138,12 @@ export const TopNav: React.FC<TopNavProps> = ({
         </nav>
 
         {/* Zone 3: Search Bar + Theme Toggle + Auth Controls */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           <button
             type="button"
+            aria-label="Search anime"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2.5 px-3 sm:px-3.5 py-2 sm:w-52 lg:w-60 rounded-lg bg-purple-50 dark:bg-[#141226] hover:bg-purple-100/80 dark:hover:bg-[#1B1835] border border-purple-200 dark:border-purple-500/20 text-sm text-zinc-500 dark:text-zinc-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7]"
+            className="inline-flex items-center justify-center sm:justify-start gap-2.5 w-9 h-9 sm:w-52 lg:w-60 sm:h-auto sm:px-3.5 sm:py-2 rounded-lg bg-purple-50 dark:bg-[#141226] hover:bg-purple-100/80 dark:hover:bg-[#1B1835] border border-purple-200 dark:border-purple-500/20 text-sm text-zinc-500 dark:text-zinc-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7]"
           >
             <Search className="w-4 h-4 text-[#8B5CF6] dark:text-[#A855F7] shrink-0" />
             <span className="hidden sm:inline truncate">Search anime...</span>
@@ -143,7 +153,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             type="button"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             onClick={onToggleTheme}
-            className="p-2 rounded-lg text-amber-500 dark:text-[#FACC15] hover:bg-purple-500/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#A855F7]"
+            className="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:p-2 rounded-lg text-amber-500 dark:text-[#FACC15] hover:bg-purple-500/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#A855F7]"
           >
             {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5 text-[#7C3AED]" />}
           </button>
@@ -152,7 +162,8 @@ export const TopNav: React.FC<TopNavProps> = ({
             <button
               type="button"
               onClick={onOpenProfile}
-              className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-lg bg-purple-50 dark:bg-[#141226] hover:bg-purple-100 dark:hover:bg-[#1D1A38] border border-purple-200 dark:border-purple-500/30 text-sm font-semibold text-zinc-900 dark:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7]"
+              aria-label="Open profile"
+              className="inline-flex items-center justify-center gap-2 w-9 h-9 sm:w-auto sm:h-auto sm:pl-1.5 sm:pr-3 sm:py-1 rounded-lg bg-purple-50 dark:bg-[#141226] hover:bg-purple-100 dark:hover:bg-[#1D1A38] border border-purple-200 dark:border-purple-500/30 text-sm font-semibold text-zinc-900 dark:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7]"
             >
               <img
                 src={activeAvatar.src}
@@ -165,7 +176,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               </span>
             </button>
           ) : (
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <button
                 type="button"
                 disabled={signingIn}
@@ -178,11 +189,12 @@ export const TopNav: React.FC<TopNavProps> = ({
               <button
                 type="button"
                 disabled={signingIn}
+                aria-label="Sign up with Google"
                 onClick={signInWithGoogle}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg animex-gradient-btn disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7]"
+                className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 rounded-lg animex-gradient-btn disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7]"
               >
-                <UserPlus className="w-3.5 h-3.5" />
-                <span>{signingIn ? 'Signing in...' : 'Sign Up'}</span>
+                <UserPlus className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span className="hidden sm:inline">{signingIn ? 'Signing in...' : 'Sign Up'}</span>
               </button>
             </div>
           )}
@@ -190,8 +202,10 @@ export const TopNav: React.FC<TopNavProps> = ({
           <button
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-purple-500/10 cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:p-2 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-purple-500/10 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -200,7 +214,10 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-purple-200 dark:border-purple-500/15 bg-white dark:bg-[#111022] px-4 py-3 space-y-1">
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden border-t border-purple-200 dark:border-purple-500/15 bg-white dark:bg-[#111022] px-4 py-3 space-y-1 max-h-[calc(100dvh-60px)] overflow-y-auto shadow-2xl"
+        >
           {visibleNavItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -208,7 +225,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                className={`w-full text-left px-3.5 min-h-[44px] py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? 'animex-gradient-btn text-white'
                     : 'text-zinc-700 dark:text-zinc-300 hover:bg-purple-500/10 hover:text-zinc-950 dark:hover:text-white'
@@ -224,10 +241,38 @@ export const TopNav: React.FC<TopNavProps> = ({
               setMobileOpen(false);
               onOpenProfile();
             }}
-            className="w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-purple-500/10"
+            className="w-full text-left px-3.5 min-h-[44px] py-2.5 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-purple-500/10 cursor-pointer"
           >
             {user ? 'Profile & Avatars' : 'Guest Preferences'}
           </button>
+          {!user && (
+            <div className="pt-2 mt-2 border-t border-purple-200/70 dark:border-purple-500/15 flex items-center gap-2 sm:hidden">
+              <button
+                type="button"
+                disabled={signingIn}
+                onClick={() => {
+                  setMobileOpen(false);
+                  void signInWithGoogle();
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2.5 rounded-lg border border-purple-300 dark:border-white/20 text-zinc-800 dark:text-zinc-100 text-sm font-semibold cursor-pointer disabled:opacity-60"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Login</span>
+              </button>
+              <button
+                type="button"
+                disabled={signingIn}
+                onClick={() => {
+                  setMobileOpen(false);
+                  void signInWithGoogle();
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2.5 rounded-lg animex-gradient-btn text-white text-sm font-bold cursor-pointer disabled:opacity-60"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>{signingIn ? 'Signing in...' : 'Sign Up'}</span>
+              </button>
+            </div>
+          )}
         </div>
       )}
     </header>

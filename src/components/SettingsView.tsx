@@ -13,7 +13,7 @@ export const SettingsView: React.FC = () => {
   } = useAppState();
 
   return (
-    <div className="max-w-[1000px] mx-auto px-4 sm:px-8 py-10 space-y-8">
+    <div className="max-w-[1000px] mx-auto px-3 sm:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
@@ -44,7 +44,7 @@ export const SettingsView: React.FC = () => {
       </div>
 
       {/* Audio & Subtitle Preferences */}
-      <section className="bg-[#111022] border border-white/[0.08] rounded-xl p-6 space-y-6">
+      <section className="bg-[#111022] border border-white/[0.08] rounded-xl p-4 sm:p-6 space-y-5 sm:space-y-6">
         <h2 className="text-lg font-display font-bold text-white">
           Audio & Subtitles
         </h2>
@@ -60,7 +60,7 @@ export const SettingsView: React.FC = () => {
                   key={mode}
                   type="button"
                   onClick={() => updatePreferences({ preferredAudio: mode })}
-                  className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`flex-1 min-h-[44px] sm:min-h-0 py-2.5 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     preferences.preferredAudio === mode
                       ? 'bg-[#7C3AED] border-[#A855F7] text-white font-bold'
                       : 'bg-[#08070F] border-white/10 text-zinc-300 hover:border-white/25'
@@ -85,7 +85,7 @@ export const SettingsView: React.FC = () => {
               onChange={(e) =>
                 updatePreferences({ preferredSubtitle: e.target.value as SubtitleLang })
               }
-              className="w-full py-2.5 px-3.5 rounded-lg bg-[#08070F] border border-white/10 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-[#A855F7] cursor-pointer"
+              className="w-full min-h-[44px] sm:min-h-0 py-2.5 px-3.5 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm font-medium text-white focus:outline-none focus:border-[#A855F7] cursor-pointer"
             >
               <option value="en">English</option>
               <option value="es">Español</option>
@@ -97,7 +97,7 @@ export const SettingsView: React.FC = () => {
       </section>
 
       {/* Playback & Catalog Toggles */}
-      <section className="bg-[#111022] border border-white/[0.08] rounded-xl p-6 space-y-2">
+      <section className="bg-[#111022] border border-white/[0.08] rounded-xl p-4 sm:p-6 space-y-2">
         <h2 className="text-lg font-display font-bold text-white mb-2">
           Playback & Content Filters
         </h2>
@@ -127,9 +127,9 @@ export const SettingsView: React.FC = () => {
           ).map((item) => (
             <div
               key={item.key}
-              className="py-4 flex items-center justify-between gap-4"
+              className="py-4 flex items-center justify-between gap-3 sm:gap-4"
             >
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-white">{item.title}</p>
                 <p className="text-xs text-zinc-400 mt-0.5">{item.desc}</p>
               </div>

@@ -50,7 +50,7 @@ export const SimulcastsView: React.FC<SimulcastsViewProps> = ({
   }, [simulcasts, selectedDay]);
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-8">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold text-white">
@@ -68,7 +68,7 @@ export const SimulcastsView: React.FC<SimulcastsViewProps> = ({
       </div>
 
       {/* Day of Week Selector */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 bg-[#111022] border border-white/[0.08] rounded-xl">
+      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 p-1.5 bg-[#111022] border border-white/[0.08] rounded-xl shelf-scroll">
         {DAYS.map((day) => {
           const active = selectedDay === day;
           return (
@@ -76,7 +76,7 @@ export const SimulcastsView: React.FC<SimulcastsViewProps> = ({
               key={day}
               type="button"
               onClick={() => setSelectedDay(day)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3.5 min-h-[40px] sm:min-h-0 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-[#7C3AED] text-white font-bold'
                   : 'text-zinc-300 hover:text-white hover:bg-white/5'
@@ -108,19 +108,19 @@ export const SimulcastsView: React.FC<SimulcastsViewProps> = ({
             return (
               <div
                 key={anime.id}
-                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                className="p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 hover:bg-white/[0.02] transition-colors"
               >
-                <div className="flex items-center gap-4 min-w-0">
+                <div className="flex flex-wrap sm:flex-nowrap items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                   {/* Air Day & Time */}
-                  <div className="w-28 shrink-0">
+                  <div className="w-full sm:w-28 shrink-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:block">
                     <p className="text-xs font-semibold text-[#A855F7]">
                       {anime.simulcastDay ? DAY_LABELS[anime.simulcastDay] : 'Weekly'}
                     </p>
-                    <p className="text-xs font-mono text-zinc-400 tabular-nums mt-0.5">
+                    <p className="text-xs font-mono text-zinc-400 tabular-nums sm:mt-0.5">
                       {anime.simulcastTimeJst || '22:00 JST'}
                     </p>
                     {countdown && (
-                      <p className="text-[11px] font-mono text-zinc-500 mt-0.5 tabular-nums">
+                      <p className="text-[11px] font-mono text-zinc-500 sm:mt-0.5 tabular-nums">
                         Ep {anime.nextAiringEpisode?.episode} · {countdown}
                       </p>
                     )}
@@ -151,31 +151,31 @@ export const SimulcastsView: React.FC<SimulcastsViewProps> = ({
                   </button>
 
                   {/* Title & Latest Episode */}
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <button
                       type="button"
                       onClick={() => onOpenSeries(anime)}
-                      className="text-base font-display font-bold text-white hover:text-[#A855F7] transition-colors text-left truncate block cursor-pointer"
+                      className="text-sm sm:text-base font-display font-bold text-white hover:text-[#A855F7] transition-colors text-left truncate block w-full cursor-pointer"
                     >
                       {anime.title}
                     </button>
                     {latestEp && (
-                      <p className="text-sm text-zinc-300 mt-0.5 truncate">
+                      <p className="text-xs sm:text-sm text-zinc-300 mt-0.5 truncate">
                         S{latestEp.seasonNumber} E{latestEp.episodeNumber} — {latestEp.title}
                       </p>
                     )}
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-zinc-400 mt-1 truncate">
                       {anime.studio} · {anime.audioTracks.includes('dub') ? 'Sub / Dub' : 'Subtitled'}
                     </p>
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2.5 shrink-0 sm:ml-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 sm:ml-4 w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={() => toggleReminder(anime.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] sm:min-h-0 py-2 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       reminded
                         ? 'bg-[#7C3AED]/15 border-[#A855F7]/60 text-[#A855F7]'
                         : 'bg-[#08070F] border-white/10 text-zinc-300 hover:text-white hover:border-white/25'
@@ -198,7 +198,7 @@ export const SimulcastsView: React.FC<SimulcastsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onPlayEpisode(anime, latestEp)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] sm:min-h-0 py-2 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>Watch Latest</span>

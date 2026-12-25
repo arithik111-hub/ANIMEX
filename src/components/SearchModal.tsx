@@ -238,7 +238,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-12 sm:pt-20 px-4"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-4 sm:pt-20 px-2.5 sm:px-4 pb-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -249,30 +249,30 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mode Switcher Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#08070F]/80 border-b border-white/[0.08]">
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#111022] border border-white/10">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 bg-[#08070F]/80 border-b border-white/[0.08]">
+          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#111022] border border-white/10 min-w-0">
             <button
               type="button"
               onClick={() => setSearchMode('text')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 searchMode === 'text'
                   ? 'bg-[#7C3AED] text-white font-bold'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5 shrink-0" />
               <span>Search Catalog</span>
             </button>
             <button
               type="button"
               onClick={() => setSearchMode('scene')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 searchMode === 'scene'
                   ? 'bg-[#7C3AED] text-white font-bold'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <Camera className="w-3.5 h-3.5" />
+              <Camera className="w-3.5 h-3.5 shrink-0" />
               <span>Scene Finder</span>
             </button>
           </div>
@@ -281,7 +281,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 cursor-pointer"
+            className="p-1.5 min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -298,7 +298,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 value={queryText}
                 onChange={(e) => setQueryText(e.target.value)}
                 placeholder="Search anime, movies, or episodes..."
-                className="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-zinc-500 focus:outline-none"
+                className="w-full bg-transparent text-base text-white placeholder:text-zinc-500 focus:outline-none"
               />
               {searching && (
                 <Loader2 className="w-4 h-4 text-[#A855F7] animate-spin shrink-0" />
@@ -333,7 +333,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     {matchedSeries.map((anime) => (
                       <div
                         key={anime.id}
-                        className="flex items-center justify-between gap-4 p-2.5 rounded-lg hover:bg-white/[0.04] transition-colors"
+                        className="flex items-center justify-between gap-2.5 sm:gap-4 p-2 sm:p-2.5 rounded-lg hover:bg-white/[0.04] transition-colors"
                       >
                         <button
                           type="button"
@@ -439,18 +439,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <form onSubmit={handleSceneUrlSubmit} className="flex-1 flex gap-2">
+              <form onSubmit={handleSceneUrlSubmit} className="flex-1 flex flex-col sm:flex-row gap-2">
                 <input
                   type="url"
                   value={sceneUrl}
                   onChange={(e) => setSceneUrl(e.target.value)}
                   placeholder="Paste screenshot image URL (https://...)"
-                  className="flex-1 px-3 py-2 rounded-lg bg-[#08070F] border border-white/10 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
+                  className="flex-1 min-w-0 w-full px-3 py-2 min-h-[42px] sm:min-h-0 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
                 />
                 <button
                   type="submit"
                   disabled={tracingScene || !sceneUrl.trim()}
-                  className="px-3.5 py-2 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] disabled:opacity-50 text-white text-xs font-bold shrink-0 cursor-pointer"
+                  className="px-3.5 min-h-[42px] sm:min-h-0 py-2 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] disabled:opacity-50 text-white text-xs font-bold shrink-0 cursor-pointer"
                 >
                   Identify
                 </button>
@@ -467,7 +467,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 type="button"
                 disabled={tracingScene}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#191733] hover:bg-[#231F44] border border-white/10 text-xs font-semibold text-white shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] sm:min-h-0 py-2 rounded-lg bg-[#191733] hover:bg-[#231F44] border border-white/10 text-xs font-semibold text-white shrink-0 cursor-pointer"
               >
                 <ImagePlus className="w-3.5 h-3.5 text-[#A855F7]" />
                 <span>Upload Frame</span>

@@ -10,11 +10,29 @@ const __dirname = path.dirname(__filename);
 
 const BOOTSTRAPPED_ADMIN_EMAIL = 'rithikrayan00@gmail.com';
 
-const firebaseConfigRaw = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, 'firebase-applet-config.json'), 'utf-8')
-) as { projectId: string; firestoreDatabaseId: string };
-const FIREBASE_PROJECT_ID = firebaseConfigRaw.projectId;
-const FIREBASE_DATABASE_ID = firebaseConfigRaw.firestoreDatabaseId || '(default)';
+let firebaseConfigRaw: { projectId?: string; firestoreDatabaseId?: string } = {};
+for (const candidate of [
+  path.resolve(__dirname, 'firebase-applet-config.json'),
+  path.resolve(process.cwd(), 'firebase-applet-config.json'),
+]) {
+  try {
+    if (fs.existsSync(candidate)) {
+      firebaseConfigRaw = JSON.parse(fs.readFileSync(candidate, 'utf-8')) as {
+        projectId?: string;
+        firestoreDatabaseId?: string;
+      };
+      break;
+    }
+  } catch {
+    // Fall back to environment variables
+  }
+}
+const FIREBASE_PROJECT_ID =
+  firebaseConfigRaw.projectId || process.env.FIREBASE_PROJECT_ID || '';
+const FIREBASE_DATABASE_ID =
+  firebaseConfigRaw.firestoreDatabaseId ||
+  process.env.FIRESTORE_DATABASE_ID ||
+  '(default)';
 
 const ANILIST_ENDPOINT = 'https://graphql.anilist.co';
 const KITSU_BASE = 'https://kitsu.io/api/edge';
@@ -84,6 +102,17 @@ const ALLOWED_IMAGE_HOSTS = new Set([
   'sm.ign.com',
 ]);
 
+const PROXY_REQUIRED_IMAGE_HOSTS = new Set([
+  'img1.ak.crunchyroll.com',
+  'imgsrv.crunchyroll.com',
+  'static.crunchyroll.com',
+  'cdn.myanimelist.net',
+  'shikimori.one',
+  'desu.shikimori.one',
+  'dere.shikimori.one',
+  'kawai.shikimori.one',
+]);
+
 function isPlaceholderImageUrl(rawUrl?: string | null): boolean {
   if (!rawUrl) return true;
   const lower = rawUrl.toLowerCase();
@@ -100,7 +129,7 @@ function toProxyImageUrl(rawUrl?: string | null): string {
   if (rawUrl.startsWith('/')) return rawUrl;
   try {
     const parsed = new URL(rawUrl);
-    if (ALLOWED_IMAGE_HOSTS.has(parsed.hostname.toLowerCase())) {
+    if (PROXY_REQUIRED_IMAGE_HOSTS.has(parsed.hostname.toLowerCase())) {
       return `/api/image?url=${encodeURIComponent(rawUrl)}`;
     }
   } catch {
@@ -1821,10 +1850,15 @@ async function requireStudioAdmin(
   return null;
 }
 
-async function createAppServer() {
+export function createApiApp(): express.Express {
   const app = express();
-  app.use(express.json({ limit: '256kb' }));
-  const isProd = process.env.NODE_ENV === 'production';
+  app.use((req, res, next) => {
+    // Let /api/anime/trace-scene parse larger base64 image payloads with its own limit
+    if (req.path === '/api/anime/trace-scene') {
+      return next();
+    }
+    return express.json({ limit: '256kb' })(req, res, next);
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
@@ -1857,8 +1891,9 @@ async function createAppServer() {
     try {
       const upstream = await fetch(parsed.toString(), {
         headers: {
-          'User-Agent': 'AnimexAnime/1.0',
-          Accept: 'image/*,*/*;q=0.8',
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
         },
         signal: AbortSignal.timeout(8000),
       });
@@ -1870,10 +1905,12 @@ async function createAppServer() {
 
       const contentType = upstream.headers.get('content-type') || 'image/jpeg';
       const arrayBuf = await upstream.arrayBuffer();
+      const body = Buffer.from(arrayBuf);
       res.setHeader('Content-Type', contentType);
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.setHeader('Content-Length', String(body.byteLength));
+      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
       res.setHeader('Access-Control-Allow-Origin', '*');
-      res.send(Buffer.from(arrayBuf));
+      res.status(200).end(body);
     } catch {
       res.status(502).send('Image proxy error');
     }
@@ -3462,6 +3499,13 @@ async function createAppServer() {
     res.json(payload);
   });
 
+  return app;
+}
+
+async function createAppServer() {
+  const app = createApiApp();
+  const isProd = process.env.NODE_ENV === 'production';
+
   if (isProd) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
@@ -3483,4 +3527,10 @@ async function createAppServer() {
   });
 }
 
-void createAppServer();
+const isDirectEntry =
+  typeof process.argv[1] === 'string' &&
+  path.resolve(process.argv[1]) === path.resolve(__filename);
+
+if (!process.env.VERCEL && isDirectEntry) {
+  void createAppServer();
+}

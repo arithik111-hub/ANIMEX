@@ -105,7 +105,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-8">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold text-white">
@@ -118,7 +118,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 bg-[#111022] border border-white/[0.08] rounded-xl">
+      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 p-1.5 bg-[#111022] border border-white/[0.08] rounded-xl shelf-scroll">
         {(
           [
             { id: 'watchlist', label: 'Watchlist', icon: Bookmark },
@@ -134,13 +134,13 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-3.5 sm:px-4 min-h-[40px] sm:min-h-0 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-[#7C3AED] text-white font-bold'
                   : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4 shrink-0" />
               <span>{item.label}</span>
             </button>
           );
@@ -150,13 +150,13 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
       {/* Tab 1: Watchlist */}
       {tab === 'watchlist' && (
         <div className="space-y-5">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 pb-1 sm:pb-0 shelf-scroll">
             {(['all', 'watching', 'plan', 'completed', 'on_hold'] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3.5 min-h-[40px] sm:min-h-0 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   statusFilter === st
                     ? 'bg-white/15 text-white'
                     : 'bg-[#111022] text-zinc-400 hover:text-white border border-white/[0.07]'
@@ -188,12 +188,12 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
               {watchlistItems.map(({ entry, anime }) => (
                 <div
                   key={anime.id}
-                  className="bg-[#111022] border border-white/[0.08] rounded-xl p-4 flex gap-4"
+                  className="bg-[#111022] border border-white/[0.08] rounded-xl p-3 sm:p-4 flex gap-3 sm:gap-4"
                 >
                   <button
                     type="button"
                     onClick={() => onOpenSeries(anime)}
-                    className="w-24 aspect-[3/4] rounded-lg overflow-hidden bg-[#08070F] shrink-0 cursor-pointer"
+                    className="w-20 sm:w-24 aspect-[3/4] rounded-lg overflow-hidden bg-[#08070F] shrink-0 cursor-pointer"
                   >
                     {(anime.posterUrl || anime.bannerUrl) && (
                       <img
@@ -295,7 +295,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5">
               {favoriteItems.map((anime) => (
                 <div key={anime.id} className="space-y-2">
                   <button
@@ -359,7 +359,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
                 value={newListName}
                 onChange={(e) => setNewListName(e.target.value)}
                 placeholder="e.g., Late Night Cyberpunk"
-                className="w-full px-3 py-2 rounded-lg bg-[#08070F] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
+                className="w-full px-3 py-2 min-h-[42px] sm:min-h-0 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
               />
             </div>
             <div className="space-y-1.5">
@@ -370,7 +370,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
                 value={newListDesc}
                 onChange={(e) => setNewListDesc(e.target.value)}
                 placeholder="What connects these shows?"
-                className="w-full px-3 py-2 rounded-lg bg-[#08070F] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
+                className="w-full px-3 py-2 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
               />
             </div>
             <button
@@ -418,7 +418,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
                     </div>
 
                     {items.length > 0 && (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                         {items.map((anime) => (
                           <div key={anime.id} className="group relative">
                             <button
@@ -498,7 +498,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
                 return (
                   <div
                     key={episode.id}
-                    className="p-4 flex items-center justify-between gap-4 hover:bg-white/[0.02]"
+                    className="p-3 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-white/[0.02]"
                   >
                     <button
                       type="button"
@@ -509,9 +509,9 @@ export const WatchlistView: React.FC<WatchlistViewProps> = ({
                           prog.completed ? 0 : prog.progressSeconds
                         )
                       }
-                      className="flex items-center gap-4 min-w-0 flex-1 text-left cursor-pointer"
+                      className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1 text-left cursor-pointer"
                     >
-                      <div className="w-28 aspect-video rounded-lg overflow-hidden bg-black shrink-0 relative">
+                      <div className="w-24 sm:w-28 aspect-video rounded-lg overflow-hidden bg-black shrink-0 relative">
                         <img
                           src={episode.thumbnailUrl || anime.bannerUrl || anime.posterUrl}
                           alt={episode.title}

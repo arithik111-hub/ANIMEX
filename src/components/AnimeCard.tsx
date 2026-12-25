@@ -89,7 +89,7 @@ export const AnimeCard: React.FC<AnimeCardProps> = ({
 
           {/* Overlay Title + Gold Star Rating */}
           <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3">
-            <h3 className="text-xs sm:text-[13px] font-display font-bold text-white leading-tight line-clamp-1 group-hover:text-[#C084FC] transition-colors drop-shadow">
+            <h3 className="text-xs sm:text-[13px] font-display font-bold text-white leading-tight line-clamp-2 sm:line-clamp-1 group-hover:text-[#C084FC] transition-colors drop-shadow">
               {anime.title}
             </h3>
             <div className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-zinc-200 tabular-nums">
@@ -164,23 +164,23 @@ export const AnimeCard: React.FC<AnimeCardProps> = ({
       <button
         type="button"
         onClick={() => onOpenSeries(anime)}
-        className="mt-3 text-left focus-visible:outline-2 focus-visible:outline-[#A855F7] rounded cursor-pointer"
+        className="mt-2 sm:mt-3 text-left focus-visible:outline-2 focus-visible:outline-[#A855F7] rounded cursor-pointer"
       >
-        <h3 className="text-[15px] font-display font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-[#A855F7] transition-colors line-clamp-1">
+        <h3 className="text-[13px] sm:text-[15px] font-display font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-[#A855F7] transition-colors line-clamp-1">
           {anime.title}
         </h3>
-        <div className="mt-1 flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 tabular-nums truncate">
-          <span>{anime.genres[0]}</span>
+        <div className="mt-0.5 sm:mt-1 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400 tabular-nums truncate">
+          <span className="truncate">{anime.genres[0]}</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span className="hidden sm:inline">{audioLabel}</span>
           <span aria-hidden="true">·</span>
-          <span>{audioLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-0.5 text-zinc-800 dark:text-zinc-200 font-medium">
+          <span className="inline-flex items-center gap-0.5 text-zinc-800 dark:text-zinc-200 font-medium shrink-0">
             <Star className="w-3 h-3 text-[#FACC15] fill-[#FACC15] shrink-0" />
             {displayScore}
           </span>
         </div>
         {subtitleNote && (
-          <p className="mt-1 text-xs text-[#7C3AED] dark:text-[#C084FC]/90 truncate">{subtitleNote}</p>
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#7C3AED] dark:text-[#C084FC]/90 truncate">{subtitleNote}</p>
         )}
       </button>
     </article>

@@ -79,18 +79,18 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose, onO
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center p-4 sm:pt-10 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center p-2.5 sm:p-4 sm:pt-10 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="User profile"
     >
       <div
-        className="w-full max-w-2xl bg-[#111022] border border-white/15 rounded-2xl overflow-hidden shadow-2xl my-4"
+        className="w-full max-w-2xl bg-[#111022] border border-white/15 rounded-2xl overflow-hidden shadow-2xl my-2 sm:my-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/[0.08]">
           <div>
             <h2 className="text-lg font-display font-bold text-white">Profile</h2>
             <p className="text-xs text-zinc-400">
@@ -103,15 +103,15 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose, onO
             type="button"
             onClick={onClose}
             aria-label="Close profile modal"
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
+            className="p-2 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
           {/* Selected Character Avatar & Google Account Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[#08070F] border border-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-[#08070F] border border-white/[0.08]">
             <div className="flex items-center gap-4 min-w-0">
               <img
                 src={activeAvatar.src}
@@ -258,7 +258,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose, onO
                 required
                 value={nameDraft}
                 onChange={(e) => setNameDraft(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-[#08070F] border border-white/10 text-sm text-white focus:outline-none focus:border-[#A855F7]"
+                className="w-full px-3.5 py-2 min-h-[44px] sm:min-h-0 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm text-white focus:outline-none focus:border-[#A855F7]"
               />
             </div>
 

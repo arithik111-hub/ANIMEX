@@ -132,14 +132,21 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   }, [trendingAnime, visibleCatalog, preferences.matureContent]);
 
   const recentlyUpdatedCards = useMemo(() => {
-    const source =
-      anikotoRecentAnime.length > 0
-        ? filterMature(anikotoRecentAnime)
-        : filterMature(simulcastAnime).length > 0
-        ? filterMature(simulcastAnime)
-        : visibleCatalog;
+    const pools = [
+      filterMature(anikotoRecentAnime),
+      filterMature(simulcastAnime),
+      visibleCatalog,
+    ];
+    const dedup = new Map<string, AnimeSeries>();
+    for (const pool of pools) {
+      for (const item of pool) {
+        if (!dedup.has(item.id)) dedup.set(item.id, item);
+        if (dedup.size >= 12) break;
+      }
+      if (dedup.size >= 12) break;
+    }
 
-    return source.slice(0, 4).map((anime, i) => {
+    return Array.from(dedup.values()).map((anime, i) => {
       const latestEp =
         anime.episodes[anime.episodes.length - 1] || anime.episodes[0];
       const epCount =
@@ -244,10 +251,10 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [heroTitleLead, heroTitleAccent] = splitHeroTitle(activeHero.title);
 
   return (
-    <div className="space-y-8 sm:space-y-10 pb-16 overflow-x-hidden">
+    <div className="space-y-8 sm:space-y-10 pb-16 overflow-x-clip">
       {/* 1. Neon Purple Hero Showcase Carousel */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="relative w-full min-h-[420px] sm:min-h-[460px] lg:min-h-[490px] rounded-2xl overflow-hidden bg-[#0E0B1E] border border-purple-500/20 shadow-2xl shadow-purple-950/30 flex items-center">
+      <section className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+        <div className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[490px] rounded-2xl overflow-hidden bg-[#0E0B1E] border border-purple-500/20 shadow-2xl shadow-purple-950/30 flex items-center">
           {(activeHero.bannerUrl || activeHero.posterUrl) && (
             <img
               src={activeHero.bannerUrl || activeHero.posterUrl}
@@ -293,8 +300,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             </>
           )}
 
-          <div className="relative z-10 w-full flex flex-col justify-center px-6 sm:px-14 lg:px-16 pt-10 pb-14">
-            <div className="max-w-2xl space-y-3.5 sm:space-y-4">
+          <div className="relative z-10 w-full flex flex-col justify-center px-4 sm:px-14 lg:px-16 pt-8 pb-14 sm:pt-10 sm:pb-14">
+            <div className="max-w-2xl space-y-3 sm:space-y-4">
               {/* Trending Kicker */}
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7C3AED]/85 border border-purple-400/40 text-xs font-semibold text-white w-fit shadow-md shadow-purple-900/40">
                 <Flame className="w-3.5 h-3.5 text-fuchsia-200" />
@@ -317,7 +324,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               </div>
 
               {/* Dramatic Two-Tone Display Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-display font-extrabold tracking-tight leading-[1.05] text-balance drop-shadow-lg line-clamp-2">
+              <h1 className="text-[26px] sm:text-5xl lg:text-[52px] font-display font-extrabold tracking-tight leading-[1.08] sm:leading-[1.05] text-balance drop-shadow-lg line-clamp-2">
                 <span className="text-white">{heroTitleLead}</span>
                 {heroTitleAccent && (
                   <>
@@ -353,7 +360,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               </div>
 
               {/* Primary + Secondary CTAs (matching previous version controls) */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -364,7 +371,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                       heroResume && !heroResume.completed ? heroResume.progressSeconds : 0
                     )
                   }
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl animex-gradient-btn text-white text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-xl animex-gradient-btn text-white text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>
@@ -377,7 +384,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleWatchlist(activeHero.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-sm ${
+                  className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-sm ${
                     heroInWatchlist
                       ? 'bg-[#7C3AED]/30 border-[#A855F7] text-[#E9D5FF]'
                       : 'bg-[#0B0917]/75 border-white/20 text-white hover:border-purple-400/60'
@@ -399,7 +406,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSeries(activeHero)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-[#191432] border border-white/20 hover:border-purple-400/60 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-sm"
+                  className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-xl bg-white/10 hover:bg-[#191432] border border-white/20 hover:border-purple-400/60 text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-sm"
                 >
                   <Info className="w-4 h-4" />
                   <span>Series Details</span>
@@ -410,33 +417,37 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
           {/* Bottom-Left Slide Indicators */}
           {heroShows.length > 1 && (
-            <div className="absolute bottom-5 left-6 sm:left-14 lg:left-16 z-20 flex items-center gap-2">
+            <div className="absolute bottom-3 sm:bottom-5 left-4 sm:left-14 lg:left-16 z-20 flex items-center gap-1 sm:gap-2">
               {heroShows.map((show, idx) => (
                 <button
                   key={show.id}
                   type="button"
                   aria-label={`Show featured anime ${show.title}`}
                   onClick={() => setHeroIdx(idx)}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    idx === heroIdx % heroShows.length
-                      ? 'w-7 bg-[#A855F7]'
-                      : 'w-2 bg-white/30 hover:bg-white/55'
-                  }`}
-                />
+                  className="py-2 px-0.5 sm:py-0 sm:px-0 flex items-center cursor-pointer"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all ${
+                      idx === heroIdx % heroShows.length
+                        ? 'w-7 bg-[#A855F7]'
+                        : 'w-2 bg-white/30 hover:bg-white/55'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           )}
         </div>
       </section>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* 2. Main Bento Row 1: Recently Added Anime (9 cols) + Promo CTA Card (3 cols) */}
-        <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           <div className="xl:col-span-9 flex flex-col space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <span className="animex-section-notch" aria-hidden="true" />
-                <h2 className="text-xl sm:text-2xl font-display font-bold text-zinc-900 dark:text-white">
+                <h2 className="text-lg sm:text-2xl font-display font-bold text-zinc-900 dark:text-white truncate">
                   Recently Added Anime
                 </h2>
               </div>
@@ -449,13 +460,13 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 flex-1">
               {recentlyUpdatedCards.map(({ anime, episode, epLabel, metaLabel }) => (
                 <button
                   key={anime.id}
                   type="button"
                   onClick={() => episode && onPlayEpisode(anime, episode)}
-                  className="group flex flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7] rounded-xl"
+                  className="group flex flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A855F7] rounded-xl min-w-0"
                 >
                   <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#111022] border border-purple-200/70 dark:border-white/[0.08] group-hover:border-[#A855F7]/60 transition-colors">
                     <img
@@ -476,14 +487,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                         <Play className="w-4 h-4 fill-current ml-0.5" />
                       </div>
                     </div>
-                    <span className="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-md bg-[#7C3AED] text-[11px] font-bold text-white shadow-md tabular-nums">
+                    <span className="absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 px-2 sm:px-2.5 py-0.5 rounded-md bg-[#7C3AED] text-[10px] sm:text-[11px] font-bold text-white shadow-md tabular-nums">
                       {epLabel}
                     </span>
                   </div>
-                  <h3 className="mt-2.5 text-sm font-display font-bold text-zinc-900 dark:text-white group-hover:text-[#A855F7] transition-colors truncate">
+                  <h3 className="mt-2 sm:mt-2.5 text-[13px] sm:text-sm font-display font-bold text-zinc-900 dark:text-white group-hover:text-[#A855F7] transition-colors truncate">
                     {anime.title}
                   </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                  <p className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
                     {metaLabel}
                   </p>
                 </button>
@@ -492,7 +503,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           </div>
 
           {/* Right Promo Card: Watch Anime Without Limits! */}
-          <aside className="xl:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#2E1065] via-[#1B103B] to-[#0D091D] border border-purple-400/25 p-5 sm:p-6 flex flex-col justify-between min-h-[210px] shadow-xl shadow-purple-950/30">
+          <aside className="xl:col-span-3 xl:mt-12 xl:sticky xl:top-24 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#2E1065] via-[#1B103B] to-[#0D091D] border border-purple-400/25 p-5 sm:p-6 flex flex-col justify-between min-h-[190px] sm:min-h-[210px] xl:min-h-[260px] shadow-xl shadow-purple-950/30">
             {/* Decorative Neon Moon & Silhouette SVG */}
             <svg
               viewBox="0 0 260 220"
@@ -801,11 +812,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               )}
               <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent to-white dark:to-[#111022]" />
             </div>
-            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+            <div className="lg:col-span-5 p-4 sm:p-8 flex flex-col justify-center space-y-3.5 sm:space-y-4">
               <div className="text-xs font-semibold text-[#7C3AED] dark:text-[#C084FC]">
                 Theatrical Feature · {spotlightFilm.releaseYear} · {spotlightFilm.studio}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-white text-balance">
+              <h2 className="text-xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-white text-balance">
                 {spotlightFilm.title}
               </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed line-clamp-4">
@@ -816,14 +827,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                 {spotlightFilm.audioTracks.includes('dub') ? 'Sub / Dub' : 'Subtitled'} ·{' '}
                 {Math.min(10, spotlightFilm.rating * 2).toFixed(1)}/10
               </div>
-              <div className="pt-2 flex items-center gap-3">
+              <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() =>
                     spotlightFilm.episodes[0] &&
                     onPlayEpisode(spotlightFilm, spotlightFilm.episodes[0])
                   }
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl animex-gradient-btn text-white text-sm font-bold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 min-h-[44px] sm:min-h-0 rounded-xl animex-gradient-btn text-white text-sm font-bold transition-all cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>Stream Film</span>
@@ -831,7 +842,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSeries(spotlightFilm)}
-                  className="px-4 py-2.5 rounded-xl border border-purple-300 dark:border-white/20 hover:border-[#A855F7] text-sm font-semibold text-zinc-800 dark:text-white transition-colors cursor-pointer"
+                  className="px-4 py-2.5 min-h-[44px] sm:min-h-0 rounded-xl border border-purple-300 dark:border-white/20 hover:border-[#A855F7] text-sm font-semibold text-zinc-800 dark:text-white transition-colors cursor-pointer"
                 >
                   Details
                 </button>
@@ -930,8 +941,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
         {/* 10. Iconic Anime Quote Strip */}
         {dailyQuote && (
-          <section className="bg-white dark:bg-[#111022] border border-purple-200 dark:border-purple-500/20 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5 min-w-0">
+          <section className="bg-white dark:bg-[#111022] border border-purple-200 dark:border-purple-500/20 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
               <div className="p-2.5 rounded-xl bg-purple-500/15 border border-purple-400/30 text-[#7C3AED] dark:text-[#C084FC] shrink-0">
                 <Quote className="w-4 h-4" />
               </div>
@@ -952,7 +963,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               type="button"
               disabled={loadingQuote}
               onClick={() => loadFreshQuote(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-purple-50 dark:bg-[#191733] border border-purple-200 dark:border-purple-500/25 hover:border-[#A855F7] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white disabled:opacity-50 whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-0 rounded-lg bg-purple-50 dark:bg-[#191733] border border-purple-200 dark:border-purple-500/25 hover:border-[#A855F7] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white disabled:opacity-50 whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${loadingQuote ? 'animate-spin text-[#A855F7]' : ''}`}

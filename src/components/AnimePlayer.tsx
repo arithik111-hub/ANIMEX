@@ -106,19 +106,31 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
 
   // Load high-res scene artwork for canvas rendering
   useEffect(() => {
-    const epImg = new Image();
-    epImg.crossOrigin = 'anonymous';
-    epImg.src = episode.thumbnailUrl;
-    epImg.onload = () => {
-      imgRef.current = epImg;
+    const loadCanvasImage = (rawUrl: string, onLoaded: (img: HTMLImageElement) => void) => {
+      if (!rawUrl) return;
+      const proxied =
+        rawUrl.startsWith('http') && !rawUrl.startsWith('/api/image')
+          ? `/api/image?url=${encodeURIComponent(rawUrl)}`
+          : rawUrl;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = proxied;
+      img.onload = () => onLoaded(img);
+      img.onerror = () => {
+        if (proxied !== rawUrl) {
+          const fallback = new Image();
+          fallback.src = rawUrl;
+          fallback.onload = () => onLoaded(fallback);
+        }
+      };
     };
 
-    const bannerImg = new Image();
-    bannerImg.crossOrigin = 'anonymous';
-    bannerImg.src = anime.bannerUrl;
-    bannerImg.onload = () => {
-      bannerImgRef.current = bannerImg;
-    };
+    loadCanvasImage(episode.thumbnailUrl, (img) => {
+      imgRef.current = img;
+    });
+    loadCanvasImage(anime.bannerUrl, (img) => {
+      bannerImgRef.current = img;
+    });
   }, [episode.thumbnailUrl, anime.bannerUrl]);
 
   // Web Audio gentle genre-matched pentatonic anime score when unmuted & playing
@@ -507,7 +519,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
       onMouseMove={bumpControls}
       onMouseLeave={() => isPlaying && setControlsVisible(false)}
       className={`relative bg-black rounded-xl overflow-hidden border border-white/10 select-none ${
-        theaterMode ? 'w-full aspect-[21/9] min-h-[420px]' : 'w-full aspect-video'
+        theaterMode ? 'w-full aspect-video lg:aspect-[21/9] lg:min-h-[420px]' : 'w-full aspect-video'
       }`}
     >
       {/* Live Animated Video Canvas */}
@@ -521,8 +533,8 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
 
       {/* Broadcast Subtitle Overlay */}
       {activeSubtitle && (
-        <div className="pointer-events-none absolute inset-x-6 bottom-20 flex justify-center">
-          <p className="px-4 py-1.5 rounded bg-black/75 text-white text-sm sm:text-lg font-medium text-center max-w-2xl shadow-lg leading-snug">
+        <div className="pointer-events-none absolute inset-x-2 sm:inset-x-6 bottom-14 sm:bottom-20 flex justify-center">
+          <p className="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded bg-black/75 text-white text-xs sm:text-lg font-medium text-center max-w-2xl shadow-lg leading-snug">
             {activeSubtitle}
           </p>
         </div>
@@ -543,7 +555,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
             setCurrentTime(episode.introEndSec);
             onProgressTick(episode.introEndSec, false);
           }}
-          className="absolute right-6 bottom-24 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111022]/95 hover:bg-[#7C3AED] text-white hover:text-white border border-white/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+          className="absolute right-3 sm:right-6 bottom-16 sm:bottom-24 z-20 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#111022]/95 hover:bg-[#7C3AED] text-white hover:text-white border border-white/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
         >
           <FastForward className="w-4 h-4" />
           <span>Skip Intro</span>
@@ -552,7 +564,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
 
       {/* Next Episode Countdown Overlay */}
       {nextCountdown !== null && nextEpisode && (
-        <div className="absolute right-6 bottom-24 z-20 w-72 bg-[#111022]/95 border border-white/15 rounded-xl p-4 space-y-3 shadow-2xl">
+        <div className="absolute left-3 right-3 sm:left-auto sm:right-6 bottom-16 sm:bottom-24 z-20 sm:w-72 bg-[#111022]/95 border border-white/15 rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-2xl">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Up Next</span>
             <span className="font-mono text-[#A855F7] tabular-nums">
@@ -629,7 +641,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
 
       {/* Player Controls Bar */}
       <div
-        className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent pt-10 pb-3 px-4 transition-opacity duration-200 ${
+        className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent pt-8 sm:pt-10 pb-2 sm:pb-3 px-2 sm:px-4 transition-opacity duration-200 ${
           controlsVisible || !isPlaying || showSettings ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -638,7 +650,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
           onClick={handleTimelineSeek}
           onMouseMove={handleTimelineHover}
           onMouseLeave={() => setHoverTime(null)}
-          className="relative h-4 flex items-center cursor-pointer group/bar"
+          className="relative h-6 sm:h-4 flex items-center cursor-pointer group/bar"
         >
           {hoverTime !== null && (
             <div
@@ -662,14 +674,14 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
         </div>
 
         {/* Control Buttons Row */}
-        <div className="mt-1.5 flex items-center justify-between gap-3">
+        <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Left Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-0.5 sm:gap-2.5 min-w-0">
             <button
               type="button"
               aria-label={isPlaying ? 'Pause' : 'Play'}
               onClick={() => setIsPlaying((p) => !p)}
-              className="p-2 rounded-lg text-white hover:text-[#A855F7] hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-white hover:text-[#A855F7] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             >
               {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />}
             </button>
@@ -678,7 +690,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
               type="button"
               aria-label="Rewind 10 seconds"
               onClick={() => seekBy(-10)}
-              className="p-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/10 cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/10 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -687,7 +699,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
               type="button"
               aria-label="Forward 10 seconds"
               onClick={() => seekBy(10)}
-              className="p-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/10 cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/10 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
             </button>
@@ -697,14 +709,14 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
                 type="button"
                 aria-label="Next episode"
                 onClick={() => onSelectEpisode(nextEpisode)}
-                className="p-2 rounded-lg text-zinc-200 hover:text-[#A855F7] hover:bg-white/10 cursor-pointer"
+                className="p-2 rounded-lg text-zinc-200 hover:text-[#A855F7] hover:bg-white/10 cursor-pointer shrink-0"
               >
                 <SkipForward className="w-4 h-4" />
               </button>
             )}
 
             {/* Volume */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
@@ -729,8 +741,8 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
               />
             </div>
 
-            <span className="ml-1 text-xs font-mono text-zinc-300 tabular-nums whitespace-nowrap">
-              {formatClock(currentTime)} / {formatClock(episode.durationSeconds)}
+            <span className="ml-0.5 sm:ml-1 text-[11px] sm:text-xs font-mono text-zinc-300 tabular-nums whitespace-nowrap">
+              {formatClock(currentTime)} <span className="hidden sm:inline">/ {formatClock(episode.durationSeconds)}</span>
             </span>
           </div>
 
@@ -808,7 +820,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({
             {showSettings && (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 bottom-12 w-72 bg-[#111022]/98 border border-white/15 rounded-xl p-4 space-y-4 shadow-2xl z-30"
+                className="absolute right-0 bottom-11 sm:bottom-12 w-[min(18rem,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto bg-[#111022]/98 border border-white/15 rounded-xl p-3 sm:p-4 space-y-3.5 sm:space-y-4 shadow-2xl z-30"
               >
                 <div>
                   <p className="text-xs font-medium text-zinc-400 mb-1.5">Audio Track</p>

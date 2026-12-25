@@ -243,9 +243,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
     preferences.preferredAudio === 'dub' ? 'dub' : 'sub'
   );
   const [queueSeason, setQueueSeason] = useState<number>(episode.seasonNumber);
-  const [queueViewMode, setQueueViewMode] = useState<'list' | 'grid'>(() =>
-    anime.episodes.length > 24 ? 'grid' : 'list'
-  );
+  const [queueViewMode, setQueueViewMode] = useState<'list' | 'grid'>('grid');
   const [customUrlInput, setCustomUrlInput] = useState('');
   const [customStreamUrl, setCustomStreamUrl] = useState<string | null>(null);
   const [customUrlError, setCustomUrlError] = useState<string | null>(null);
@@ -497,7 +495,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
       return (
         <div
           className={`relative bg-black rounded-t-xl overflow-hidden border border-white/10 ${
-            theaterMode ? 'w-full aspect-[21/9] min-h-[420px]' : 'w-full aspect-video'
+            theaterMode ? 'w-full aspect-video lg:aspect-[21/9] lg:min-h-[420px]' : 'w-full aspect-video'
           }`}
         >
           <iframe
@@ -519,7 +517,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
         <div className="space-y-3">
           <div
             className={`relative bg-black rounded-xl overflow-hidden border border-white/10 ${
-              theaterMode ? 'w-full aspect-[21/9] min-h-[420px]' : 'w-full aspect-video'
+              theaterMode ? 'w-full aspect-video lg:aspect-[21/9] lg:min-h-[420px]' : 'w-full aspect-video'
             }`}
           >
             {customStreamUrl ? (
@@ -557,18 +555,18 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
 
           <form
             onSubmit={handleApplyCustomStream}
-            className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[#111022] border border-white/[0.08]"
+            className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 p-3 rounded-xl bg-[#111022] border border-white/[0.08]"
           >
             <input
               type="url"
               value={customUrlInput}
               onChange={(e) => setCustomUrlInput(e.target.value)}
               placeholder="Paste official YouTube or direct .mp4 / .webm URL for this episode..."
-              className="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg bg-[#08070F] border border-white/10 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
+              className="flex-1 w-full sm:w-auto min-w-0 sm:min-w-[220px] px-3 py-2 sm:py-1.5 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
             />
             <button
               type="submit"
-              className="px-3.5 py-1.5 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3.5 min-h-[42px] sm:min-h-0 py-1.5 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
             >
               Load Stream
             </button>
@@ -584,7 +582,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
       return (
         <div
           className={`relative bg-black rounded-xl overflow-hidden border border-white/10 ${
-            theaterMode ? 'w-full aspect-[21/9] min-h-[420px]' : 'w-full aspect-video'
+            theaterMode ? 'w-full aspect-video lg:aspect-[21/9] lg:min-h-[420px]' : 'w-full aspect-video'
           }`}
         >
           <iframe
@@ -630,16 +628,6 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
             <div className="flex items-center p-0.5 bg-[#08070F] border border-white/[0.08] rounded-md">
               <button
                 type="button"
-                aria-label="List view"
-                onClick={() => setQueueViewMode('list')}
-                className={`p-1 rounded cursor-pointer ${
-                  queueViewMode === 'list' ? 'bg-[#7C3AED] text-white' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                <List className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
                 aria-label="Number grid view"
                 onClick={() => setQueueViewMode('grid')}
                 className={`p-1 rounded cursor-pointer ${
@@ -647,6 +635,16 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="List view"
+                onClick={() => setQueueViewMode('list')}
+                className={`p-1 rounded cursor-pointer ${
+                  queueViewMode === 'list' ? 'bg-[#7C3AED] text-white' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -736,7 +734,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
       </div>
 
       {queueViewMode === 'grid' ? (
-        <div className="p-3 grid grid-cols-5 gap-1.5 overflow-y-auto">
+        <div className="p-3 grid grid-cols-4 sm:grid-cols-5 gap-1.5 overflow-y-auto">
           {visibleQueueEpisodes.map((ep) => {
             const isCurrent = ep.id === episode.id;
             const prog = progressMap[ep.id];
@@ -778,7 +776,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
                 onClick={() => onSelectEpisode(ep)}
                 className="w-full flex items-center gap-3 text-left cursor-pointer"
               >
-                <div className="relative w-28 aspect-video rounded-md overflow-hidden bg-[#08070F] border border-white/10 shrink-0">
+                <div className="relative w-24 sm:w-28 aspect-video rounded-md overflow-hidden bg-[#08070F] border border-white/10 shrink-0">
                   <img
                     src={ep.thumbnailUrl || anime.bannerUrl || anime.posterUrl}
                     alt={ep.title}
@@ -865,16 +863,16 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
   );
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 space-y-8 pb-16">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 pb-16">
       {/* Breadcrumb & Mode Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <button
           type="button"
           onClick={onBackToSeries}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[40px] sm:min-h-0 max-w-full text-xs sm:text-sm font-medium text-zinc-300 hover:text-white cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to {anime.title}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <span className="truncate">Back to {anime.title}</span>
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -969,8 +967,8 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
 
             {/* Player Utility Bar: Auto Play, Auto Next, Auto Skip, Light, Bookmark */}
             <div className="bg-[#111319] border-x border-b border-white/[0.08] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-b-xl">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-300">
-                <label className="inline-flex items-center gap-1.5 cursor-pointer select-none hover:text-white">
+              <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-2 text-xs text-zinc-300">
+                <label className="inline-flex items-center gap-1.5 py-1 sm:py-0 cursor-pointer select-none hover:text-white">
                   <input
                     type="checkbox"
                     checked={autoPlay}
@@ -980,7 +978,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
                   <span>Auto Play</span>
                 </label>
 
-                <label className="inline-flex items-center gap-1.5 cursor-pointer select-none hover:text-white">
+                <label className="inline-flex items-center gap-1.5 py-1 sm:py-0 cursor-pointer select-none hover:text-white">
                   <input
                     type="checkbox"
                     checked={preferences.autoplayNext}
@@ -992,7 +990,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
                   <span>Auto Next</span>
                 </label>
 
-                <label className="inline-flex items-center gap-1.5 cursor-pointer select-none hover:text-white">
+                <label className="inline-flex items-center gap-1.5 py-1 sm:py-0 cursor-pointer select-none hover:text-white">
                   <input
                     type="checkbox"
                     checked={preferences.autoSkipIntro}
@@ -1007,7 +1005,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => setLightsOff((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1.5 py-1 sm:py-0 cursor-pointer transition-colors ${
                     lightsOff ? 'text-[#A855F7] font-semibold' : 'text-zinc-300 hover:text-white'
                   }`}
                 >
@@ -1018,7 +1016,7 @@ export const WatchWorkspace: React.FC<WatchWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleWatchlist(anime.id)}
-                  className={`inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1.5 py-1 sm:py-0 cursor-pointer transition-colors ${
                     inWatchlist ? 'text-[#A855F7] font-semibold' : 'text-zinc-300 hover:text-white'
                   }`}
                 >
@@ -1365,7 +1363,7 @@ const CommentsSection: React.FC<CommentsSectionProps> = ({
   signingIn,
   onSignIn,
 }) => (
-  <section className="bg-[#111022] border border-white/[0.08] rounded-xl p-5 space-y-5">
+  <section className="bg-[#111022] border border-white/[0.08] rounded-xl p-4 sm:p-5 space-y-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2">
         <MessageSquare className="w-4 h-4 text-[#A855F7]" />
@@ -1407,7 +1405,7 @@ const CommentsSection: React.FC<CommentsSectionProps> = ({
         value={commentBody}
         onChange={(e) => setCommentBody(e.target.value)}
         placeholder="Join the discussion about this episode..."
-        className="w-full px-3.5 py-2.5 rounded-lg bg-[#08070F] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
+        className="w-full px-3.5 py-2.5 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
@@ -1447,8 +1445,8 @@ const CommentsSection: React.FC<CommentsSectionProps> = ({
               key={c.id}
               className="pb-4 border-b border-white/[0.06] last:border-b-0 last:pb-0 space-y-2"
             >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
                   <img
                     src={commentAvatar.src}
                     alt={`${commentAvatar.name} avatar`}

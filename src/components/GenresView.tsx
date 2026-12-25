@@ -221,7 +221,7 @@ export const GenresView: React.FC<GenresViewProps> = ({
 
   if (activeGenre) {
     return (
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-8 pb-16">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8 pb-16">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <button
@@ -254,7 +254,7 @@ export const GenresView: React.FC<GenresViewProps> = ({
         </div>
 
         {/* Quick Genre Switcher Bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 shelf-scroll">
           {GENRE_LIST.map((g) => {
             const active = g === activeGenre;
             return (
@@ -262,7 +262,7 @@ export const GenresView: React.FC<GenresViewProps> = ({
                 key={g}
                 type="button"
                 onClick={() => setActiveGenre(g)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 min-h-[40px] sm:min-h-0 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#7C3AED] text-white font-bold'
                     : 'bg-[#111022] text-zinc-300 hover:text-white border border-white/[0.08]'
@@ -294,24 +294,24 @@ export const GenresView: React.FC<GenresViewProps> = ({
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-r from-[#08070F] via-[#08070F]/75 to-transparent" />
-            <div className="relative p-6 sm:p-8 max-w-2xl space-y-3">
+            <div className="relative p-4 sm:p-8 max-w-2xl space-y-3">
               <p className="text-xs font-semibold text-[#A855F7]">
                 Top Pick in {activeGenre} · {featuredForGenre.studio}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">
+              <h2 className="text-xl sm:text-3xl font-display font-bold text-white">
                 {featuredForGenre.title}
               </h2>
               <p className="text-sm text-zinc-300 line-clamp-2">
                 {featuredForGenre.synopsis}
               </p>
-              <div className="pt-1 flex items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 {featuredForGenre.episodes[0] && (
                   <button
                     type="button"
                     onClick={() =>
                       onPlayEpisode(featuredForGenre, featuredForGenre.episodes[0])
                     }
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 min-h-[44px] sm:min-h-0 py-2.5 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs font-bold cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Watch E1</span>
@@ -320,7 +320,7 @@ export const GenresView: React.FC<GenresViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSeries(featuredForGenre)}
-                  className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white cursor-pointer"
+                  className="px-4 min-h-[44px] sm:min-h-0 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white cursor-pointer"
                 >
                   Series Details
                 </button>
@@ -335,7 +335,7 @@ export const GenresView: React.FC<GenresViewProps> = ({
             Loading {activeGenre} anime titles...
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-6">
             {activeGenreShows.map((anime) => (
               <AnimeCard
                 key={anime.id}
@@ -353,7 +353,7 @@ export const GenresView: React.FC<GenresViewProps> = ({
   }
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-10 pb-16">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-8 py-6 sm:py-10 space-y-6 sm:space-y-10 pb-16">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold text-white">
@@ -371,13 +371,13 @@ export const GenresView: React.FC<GenresViewProps> = ({
       </div>
 
       {/* Visual Genre Directory Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
         {genreCards.map(({ genre, count, coverUrl, meta }) => (
           <button
             key={genre}
             type="button"
             onClick={() => setActiveGenre(genre)}
-            className="group relative h-48 rounded-xl overflow-hidden bg-[#111022] border border-white/[0.1] hover:border-[#A855F7]/70 text-left transition-all cursor-pointer"
+            className="group relative h-40 sm:h-48 rounded-xl overflow-hidden bg-[#111022] border border-white/[0.1] hover:border-[#A855F7]/70 text-left transition-all cursor-pointer"
           >
             {coverUrl && (
               <img

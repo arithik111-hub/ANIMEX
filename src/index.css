@@ -33,12 +33,15 @@
     background-color: var(--animex-canvas);
     color: var(--animex-text);
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--animex-canvas);
     color: var(--animex-text);
+    overflow-x: clip;
     transition: background-color 200ms ease, color 200ms ease;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, .font-display {

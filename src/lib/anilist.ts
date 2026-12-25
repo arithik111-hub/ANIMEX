@@ -16,9 +16,8 @@ import {
 const ANILIST_ENDPOINT = 'https://graphql.anilist.co';
 
 function toProxyImageUrl(url?: string | null): string | undefined {
-  if (!url || !url.startsWith('http')) return url || undefined;
-  if (url.startsWith('/api/image')) return url;
-  return `/api/image?url=${encodeURIComponent(url)}`;
+  if (!url) return undefined;
+  return url;
 }
 
 interface AniListMediaRaw {

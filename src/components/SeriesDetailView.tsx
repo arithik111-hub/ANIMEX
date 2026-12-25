@@ -57,7 +57,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
 
   const [selectedSeason, setSelectedSeason] = useState(1);
   const [episodePage, setEpisodePage] = useState(0);
-  const [episodeViewMode, setEpisodeViewMode] = useState<'list' | 'grid'>('list');
+  const [episodeViewMode, setEpisodeViewMode] = useState<'list' | 'grid'>('grid');
   const [showListMenu, setShowListMenu] = useState(false);
   const [quickListName, setQuickListName] = useState('');
   const [showTrailerModal, setShowTrailerModal] = useState(false);
@@ -239,7 +239,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
   return (
     <div className="pb-16">
       {/* Series Hero Banner */}
-      <section className="relative w-full min-h-[440px] bg-[#08070F] overflow-hidden border-b border-white/[0.08]">
+      <section className="relative w-full min-h-[360px] sm:min-h-[440px] bg-[#08070F] overflow-hidden border-b border-white/[0.08]">
         {(anime.bannerUrl || anime.posterUrl) && (
           <img
             src={anime.bannerUrl || anime.posterUrl}
@@ -258,11 +258,11 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#08070F] via-[#08070F]/75 to-[#08070F]/60" />
 
-        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+        <div className="relative max-w-[1440px] mx-auto px-3 sm:px-8 py-6 sm:py-12">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-300 hover:text-white mb-6 cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[40px] sm:min-h-0 text-xs font-medium text-zinc-300 hover:text-white mb-4 sm:mb-6 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back</span>
@@ -348,14 +348,14 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 relative">
+              <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 relative">
                 {resumeTarget.ep && (
                   <button
                     type="button"
                     onClick={() =>
                       onPlayEpisode(anime, resumeTarget.ep, resumeTarget.startSec)
                     }
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-lg bg-[#7C3AED] hover:bg-[#9333EA] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <span>
@@ -374,7 +374,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowTrailerModal(true)}
-                    className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Film className="w-4 h-4 text-[#A855F7]" />
                     <span>Official Trailer</span>
@@ -384,7 +384,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleWatchlist(anime.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-3 rounded-lg border text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     inWatchlist
                       ? 'bg-[#7C3AED]/15 border-[#A855F7]/60 text-[#A855F7]'
                       : 'bg-[#111022] border-white/15 text-white hover:border-white/35'
@@ -398,7 +398,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                   type="button"
                   onClick={() => toggleFavorite(anime.id)}
                   aria-label="Toggle favorite"
-                  className={`p-3 rounded-lg border transition-colors cursor-pointer ${
+                  className={`p-3 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                     isFavorite
                       ? 'bg-rose-500/15 border-rose-500/40 text-rose-400'
                       : 'bg-[#111022] border-white/15 text-zinc-300 hover:text-white'
@@ -411,14 +411,14 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowListMenu((s) => !s)}
-                    className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-[#111022] border border-white/15 hover:border-white/35 text-sm font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 rounded-lg bg-[#111022] border border-white/15 hover:border-white/35 text-xs sm:text-sm font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <FolderPlus className="w-4 h-4" />
                     <span>Add to Collection</span>
                   </button>
 
                   {showListMenu && (
-                    <div className="absolute left-0 top-14 z-30 w-64 bg-[#111022] border border-white/15 rounded-xl p-3 space-y-2 shadow-2xl">
+                    <div className="absolute left-0 top-14 z-30 w-[min(16rem,calc(100vw-2rem))] bg-[#111022] border border-white/15 rounded-xl p-3 space-y-2 shadow-2xl">
                       <p className="text-xs font-medium text-zinc-400">Your Collections</p>
                       {customLists.map((list) => {
                         const included = list.animeIds.includes(anime.id);
@@ -491,7 +491,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
       </section>
 
       {/* Main Content */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 space-y-10">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-8 pt-6 sm:pt-10 space-y-8 sm:space-y-10">
         {/* Mapped Franchise Seasons */}
         {anime.seasonMappings && anime.seasonMappings.length > 0 && (
           <section className="space-y-3">
@@ -594,9 +594,9 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 max-w-full">
               {seasonNumbers.length > 1 && (
-                <div className="flex flex-wrap items-center gap-1 p-1 bg-[#08070F] border border-white/[0.08] rounded-lg">
+                <div className="flex max-w-full overflow-x-auto flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-[#08070F] border border-white/[0.08] rounded-lg shelf-scroll">
                   {seasonNumbers.map((sNum) => (
                     <button
                       key={sNum}
@@ -640,19 +640,6 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
               <div className="flex items-center p-0.5 bg-[#08070F] border border-white/[0.08] rounded-lg">
                 <button
                   type="button"
-                  aria-label="Episode list view"
-                  onClick={() => setEpisodeViewMode('list')}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
-                    episodeViewMode === 'list'
-                      ? 'bg-[#7C3AED] text-white font-bold'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  <List className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">List</span>
-                </button>
-                <button
-                  type="button"
                   aria-label="Episode number grid view"
                   onClick={() => setEpisodeViewMode('grid')}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
@@ -663,6 +650,19 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Grid</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Episode list view"
+                  onClick={() => setEpisodeViewMode('list')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                    episodeViewMode === 'list'
+                      ? 'bg-[#7C3AED] text-white font-bold'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">List</span>
                 </button>
               </div>
               <span className="text-xs font-mono text-zinc-400 tabular-nums whitespace-nowrap">
@@ -675,7 +675,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
 
           {episodeViewMode === 'grid' ? (
             <div>
-              <div className="p-4 sm:p-5 grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-2 max-h-[600px] overflow-y-auto">
+              <div className="p-3 sm:p-5 grid grid-cols-4 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-2 max-h-[600px] overflow-y-auto">
                 {visibleEpisodes.map((ep) => {
                   const prog = progressMap[ep.id];
                   const isInProgress = Boolean(prog && !prog.completed && prog.progressSeconds > 0);
@@ -717,14 +717,14 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
               return (
                 <div
                   key={ep.id}
-                  className="group p-3 sm:px-5 sm:py-3.5 flex items-start gap-3.5 sm:gap-4 hover:bg-white/[0.03] transition-colors"
+                  className="group p-3 sm:px-5 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-4 hover:bg-white/[0.03] transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() =>
                       onPlayEpisode(anime, ep, prog && !prog.completed ? prog.progressSeconds : 0)
                     }
-                    className="relative w-28 sm:w-40 aspect-video rounded-lg overflow-hidden bg-[#08070F] border border-white/10 shrink-0 cursor-pointer mt-0.5"
+                    className="relative w-24 sm:w-40 aspect-video rounded-lg overflow-hidden bg-[#08070F] border border-white/10 shrink-0 cursor-pointer mt-0.5"
                   >
                     <img
                       src={ep.thumbnailUrl || anime.bannerUrl || anime.posterUrl}
@@ -754,7 +754,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                   </button>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 text-xs text-zinc-400 font-mono tabular-nums">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-zinc-400 font-mono tabular-nums">
                       <span className={prog && !prog.completed && prog.progressSeconds > 0 ? 'text-[#A855F7] font-semibold' : ''}>
                         {seasonNumbers.length > 1
                           ? `S${ep.seasonNumber} E${ep.episodeNumber}`
@@ -811,7 +811,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 self-center">
+                  <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end sm:self-center">
                     <button
                       type="button"
                       onClick={() =>
@@ -930,7 +930,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
                 value={userReview}
                 onChange={(e) => setUserReview(e.target.value)}
                 placeholder="Write a quick review for other anime fans (optional)..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#08070F] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#08070F] border border-white/10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#A855F7]"
               />
               <div className="flex items-center justify-between">
                 <span className="text-xs text-zinc-400">
@@ -974,7 +974,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
         {relatedShows.length > 0 && (
           <section className="space-y-4">
             <h2 className="text-xl font-display font-bold text-white">More Like This</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
               {relatedShows.map((rel) => (
                 <AnimeCard
                   key={rel.id}
@@ -993,7 +993,7 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
       {/* Official YouTube Trailer Modal */}
       {showTrailerModal && hasYouTubeTrailer && anime.trailer && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
           onClick={() => setShowTrailerModal(false)}
           role="dialog"
           aria-modal="true"
@@ -1003,8 +1003,8 @@ export const SeriesDetailView: React.FC<SeriesDetailViewProps> = ({
             className="w-full max-w-4xl bg-[#111022] border border-white/15 rounded-xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-              <span className="text-sm font-display font-bold text-white">
+            <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b border-white/10">
+              <span className="text-xs sm:text-sm font-display font-bold text-white truncate">
                 {anime.title} — Official Trailer
               </span>
               <button

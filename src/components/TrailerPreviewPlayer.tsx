@@ -179,15 +179,15 @@ export const TrailerPreviewPlayer: React.FC<TrailerPreviewPlayerProps> = ({
       </div>
 
       {/* Preview Controls Bar */}
-      <div className="px-3.5 py-2.5 bg-[#08070F]/95 flex items-center justify-between gap-3">
-        <div className="min-w-0 flex items-center gap-2 text-xs">
+      <div className="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-[#08070F]/95 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="min-w-0 flex items-center gap-1.5 sm:gap-2 text-xs">
           <span className="font-semibold text-white truncate">
             {youtubeTrailerId ? 'Trailer Preview' : 'Series Preview'}
           </span>
           <span className="text-zinc-500" aria-hidden="true">
             ·
           </span>
-          <span className="font-mono tabular-nums text-zinc-400">
+          <span className="font-mono tabular-nums text-zinc-400 shrink-0">
             {finished
               ? '0:30 / 0:30'
               : `0:${String(remainingSec).padStart(2, '0')} left`}
@@ -200,17 +200,17 @@ export const TrailerPreviewPlayer: React.FC<TrailerPreviewPlayerProps> = ({
               type="button"
               onClick={handleToggleMute}
               aria-label={muted ? 'Unmute trailer preview' : 'Mute trailer preview'}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-zinc-200 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-zinc-200 cursor-pointer"
             >
               {muted ? (
                 <>
                   <VolumeX className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>Unmute</span>
+                  <span className="hidden sm:inline">Unmute</span>
                 </>
               ) : (
                 <>
                   <Volume2 className="w-3.5 h-3.5 text-[#A855F7]" />
-                  <span>Sound On</span>
+                  <span className="hidden sm:inline">Sound On</span>
                 </>
               )}
             </button>
@@ -226,22 +226,22 @@ export const TrailerPreviewPlayer: React.FC<TrailerPreviewPlayerProps> = ({
                 ? 'Pause preview'
                 : 'Resume preview'
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-zinc-200 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-zinc-200 cursor-pointer"
           >
             {finished ? (
               <>
                 <RotateCcw className="w-3.5 h-3.5 text-[#A855F7]" />
-                <span>Replay</span>
+                <span className="hidden sm:inline">Replay</span>
               </>
             ) : isPlaying ? (
               <>
                 <Pause className="w-3.5 h-3.5" />
-                <span>Pause</span>
+                <span className="hidden sm:inline">Pause</span>
               </>
             ) : (
               <>
                 <Play className="w-3.5 h-3.5 fill-current text-[#A855F7]" />
-                <span>Play</span>
+                <span className="hidden sm:inline">Play</span>
               </>
             )}
           </button>

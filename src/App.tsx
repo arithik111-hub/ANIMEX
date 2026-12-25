@@ -102,7 +102,7 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3FF] dark:bg-[#08070F] text-zinc-900 dark:text-[#F5F3FF] flex flex-col transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-[#F5F3FF] dark:bg-[#08070F] text-zinc-900 dark:text-[#F5F3FF] flex flex-col transition-colors">
       <TopNav
         activeTab={activeTab}
         theme={theme}
@@ -113,15 +113,15 @@ function AppShell() {
       />
 
       {studioBanner?.active && dismissedBannerAt !== studioBanner.updatedAtMs && (
-        <div className="bg-purple-500/12 border-b border-purple-500/30 px-4 sm:px-8 py-2.5">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5 min-w-0 text-xs sm:text-sm">
+        <div className="bg-purple-500/12 border-b border-purple-500/30 px-3 sm:px-8 py-2.5">
+          <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3 sm:gap-4">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-0.5 min-w-0 text-xs sm:text-sm">
               <Megaphone className="w-4 h-4 text-[#A855F7] shrink-0" />
               <span className="font-semibold text-zinc-900 dark:text-white shrink-0">
                 {studioBanner.title}
               </span>
               {studioBanner.message && (
-                <span className="text-zinc-600 dark:text-zinc-300 truncate">{studioBanner.message}</span>
+                <span className="text-zinc-600 dark:text-zinc-300 truncate max-w-full">{studioBanner.message}</span>
               )}
             </div>
             <button
@@ -205,48 +205,48 @@ function AppShell() {
         )}
       </main>
 
-      <footer className="border-t border-purple-200/70 dark:border-purple-500/15 bg-white/80 dark:bg-[#08070F] py-8 px-4 sm:px-8 transition-colors">
+      <footer className="border-t border-purple-200/70 dark:border-purple-500/15 bg-white/80 dark:bg-[#08070F] py-6 sm:py-8 px-4 sm:px-8 transition-colors">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <AnimexCrest className="w-6 h-6 shrink-0" />
             <span className="font-display font-bold text-sm text-zinc-900 dark:text-white">
               ANIME<span className="text-[#8B5CF6] dark:text-[#A855F7]">X</span>
             </span>
             <span>Curated Anime, Simulcasts & Theatrical Features</span>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-5">
             <button
               type="button"
               onClick={() => navigateTab('browse')}
-              className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
+              className="py-1.5 sm:py-0 hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
             >
               Catalog
             </button>
             <button
               type="button"
               onClick={() => navigateTab('genres')}
-              className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
+              className="py-1.5 sm:py-0 hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
             >
               Genres
             </button>
             <button
               type="button"
               onClick={() => navigateTab('watchlist')}
-              className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
+              className="py-1.5 sm:py-0 hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
             >
               Watchlist
             </button>
             <button
               type="button"
               onClick={() => navigateTab('settings')}
-              className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
+              className="py-1.5 sm:py-0 hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
             >
               Settings
             </button>
             <button
               type="button"
               onClick={() => setProfileOpen(true)}
-              className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
+              className="py-1.5 sm:py-0 hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
             >
               Profile
             </button>
@@ -254,14 +254,14 @@ function AppShell() {
               <button
                 type="button"
                 onClick={() => navigateTab('studio')}
-                className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
+                className="py-1.5 sm:py-0 hover:text-[#7C3AED] dark:hover:text-[#C084FC] cursor-pointer"
               >
                 Admin Studio
               </button>
             )}
           </div>
         </div>
-        <div className="max-w-[1440px] mx-auto mt-6 pt-5 border-t border-purple-200/50 dark:border-purple-500/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-500">
+        <div className="max-w-[1440px] mx-auto mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-purple-200/50 dark:border-purple-500/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-500 text-center sm:text-left">
           <p>&copy; {new Date().getFullYear()} ANIMEX. All rights reserved.</p>
           <p>Stream responsibly.</p>
         </div>
